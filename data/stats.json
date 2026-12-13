@@ -1,0 +1,343 @@
+{
+  "user": "nikhil-singh91",
+  "updated_at": "2026-12-13T09:23:19+00:00",
+  "updated_human": "13 Dec 2026, 09:23 UTC",
+  "merged": 13,
+  "open": 12,
+  "closed_unmerged": 6,
+  "projects": 9,
+  "contributions": 182,
+  "per_repo": [
+    {
+      "repo": "kubescape/kubescape",
+      "merged": 11,
+      "open": 3
+    },
+    {
+      "repo": "sugarlabs/musicblocks",
+      "merged": 1,
+      "open": 0
+    },
+    {
+      "repo": "WasmEdge/WasmEdge",
+      "merged": 1,
+      "open": 0
+    },
+    {
+      "repo": "meshery/meshery",
+      "merged": 0,
+      "open": 2
+    },
+    {
+      "repo": "opencost/opencost-ui",
+      "merged": 0,
+      "open": 2
+    },
+    {
+      "repo": "ArduPilot/ardupilot",
+      "merged": 0,
+      "open": 1
+    },
+    {
+      "repo": "gnolang/gno",
+      "merged": 0,
+      "open": 1
+    },
+    {
+      "repo": "karmada-io/karmada",
+      "merged": 0,
+      "open": 1
+    },
+    {
+      "repo": "kubescape/operator",
+      "merged": 0,
+      "open": 1
+    },
+    {
+      "repo": "PipedreamHQ/pipedream",
+      "merged": 0,
+      "open": 1
+    }
+  ],
+  "prs": [
+    {
+      "repo": "kubescape/kubescape",
+      "number": 6667,
+      "title": "fix(fix): keep the end of a JSON manifest as written when a fix adds a field",
+      "state": "open",
+      "url": "https://github.com/kubescape/kubescape/pull/6667",
+      "created_at": "2026-12-12T13:45:55Z",
+      "merged_at": null
+    },
+    {
+      "repo": "kubescape/kubescape",
+      "number": 6665,
+      "title": "fix(fix): fix a JSON manifest saved with a UTF-8 byte order mark",
+      "state": "open",
+      "url": "https://github.com/kubescape/kubescape/pull/6665",
+      "created_at": "2026-12-12T13:36:54Z",
+      "merged_at": null
+    },
+    {
+      "repo": "kubescape/kubescape",
+      "number": 6596,
+      "title": "fix(fix): keep a JSON manifest's numbers as written when a fix adds a field",
+      "state": "merged",
+      "url": "https://github.com/kubescape/kubescape/pull/6596",
+      "created_at": "2026-12-11T13:19:18Z",
+      "merged_at": "2026-12-11T14:36:57Z"
+    },
+    {
+      "repo": "kubescape/kubescape",
+      "number": 6594,
+      "title": "fix(fix): keep a JSON manifest's line breaks and tab indentation",
+      "state": "merged",
+      "url": "https://github.com/kubescape/kubescape/pull/6594",
+      "created_at": "2026-12-11T13:03:40Z",
+      "merged_at": "2026-12-11T14:36:27Z"
+    },
+    {
+      "repo": "kubescape/kubescape",
+      "number": 6510,
+      "title": "fix(fix): keep fixing documents that sit beside a List",
+      "state": "open",
+      "url": "https://github.com/kubescape/kubescape/pull/6510",
+      "created_at": "2026-12-10T06:13:46Z",
+      "merged_at": null
+    },
+    {
+      "repo": "kubescape/kubescape",
+      "number": 6479,
+      "title": "fix(diff): accept reports that kubescape decrypt has restored",
+      "state": "merged",
+      "url": "https://github.com/kubescape/kubescape/pull/6479",
+      "created_at": "2026-12-09T11:26:15Z",
+      "merged_at": "2026-12-10T13:27:14Z"
+    },
+    {
+      "repo": "kubescape/kubescape",
+      "number": 6463,
+      "title": "fix(printer): keep standard alternative output extensions",
+      "state": "merged",
+      "url": "https://github.com/kubescape/kubescape/pull/6463",
+      "created_at": "2026-12-09T06:01:18Z",
+      "merged_at": "2026-12-09T09:01:26Z"
+    },
+    {
+      "repo": "kubescape/kubescape",
+      "number": 6430,
+      "title": "fix(lsp): keep the namespace out of the workload code span in hover",
+      "state": "merged",
+      "url": "https://github.com/kubescape/kubescape/pull/6430",
+      "created_at": "2026-12-08T13:56:41Z",
+      "merged_at": "2026-12-09T09:00:38Z"
+    },
+    {
+      "repo": "kubescape/kubescape",
+      "number": 6402,
+      "title": "fix(diff): write empty posture diff buckets as [] instead of null",
+      "state": "merged",
+      "url": "https://github.com/kubescape/kubescape/pull/6402",
+      "created_at": "2026-12-07T19:52:37Z",
+      "merged_at": "2026-12-08T11:03:33Z"
+    },
+    {
+      "repo": "kubescape/kubescape",
+      "number": 6364,
+      "title": "fix(vap): reject an empty --namespace, --label or --resource-rule in create-policy-binding",
+      "state": "merged",
+      "url": "https://github.com/kubescape/kubescape/pull/6364",
+      "created_at": "2026-12-07T12:31:02Z",
+      "merged_at": "2026-12-07T17:14:45Z"
+    },
+    {
+      "repo": "kubescape/kubescape",
+      "number": 6321,
+      "title": "fix(printer): anchor a finding with no path at its own document in SARIF and GitLab SAST",
+      "state": "merged",
+      "url": "https://github.com/kubescape/kubescape/pull/6321",
+      "created_at": "2026-12-06T17:34:41Z",
+      "merged_at": "2026-12-07T08:44:51Z"
+    },
+    {
+      "repo": "kubescape/kubescape",
+      "number": 6317,
+      "title": "fix(github-actions): reject symlinked parent directories in the step summary path",
+      "state": "merged",
+      "url": "https://github.com/kubescape/kubescape/pull/6317",
+      "created_at": "2026-12-06T17:02:34Z",
+      "merged_at": "2026-12-07T16:45:06Z"
+    },
+    {
+      "repo": "kubescape/operator",
+      "number": 640,
+      "title": "fix(watcher): stop the OperatorCommand watcher when its context is canceled",
+      "state": "open",
+      "url": "https://github.com/kubescape/operator/pull/640",
+      "created_at": "2026-12-05T15:52:19Z",
+      "merged_at": null
+    },
+    {
+      "repo": "kubescape/kubescape",
+      "number": 6159,
+      "title": "fix(install): keep %VAR% entries in the user Path on Windows",
+      "state": "merged",
+      "url": "https://github.com/kubescape/kubescape/pull/6159",
+      "created_at": "2026-12-03T18:00:08Z",
+      "merged_at": "2026-12-05T13:46:03Z"
+    },
+    {
+      "repo": "WasmEdge/WasmEdge",
+      "number": 5726,
+      "title": "fix(installer): only accept a version that matches a release tag exactly",
+      "state": "closed",
+      "url": "https://github.com/WasmEdge/WasmEdge/pull/5726",
+      "created_at": "2026-12-03T17:59:32Z",
+      "merged_at": null
+    },
+    {
+      "repo": "sugarlabs/musicblocks",
+      "number": 10730,
+      "title": "fix(blocks): expand the first slot of LeftBlock arg blocks (Fixes #10727)",
+      "state": "merged",
+      "url": "https://github.com/sugarlabs/musicblocks/pull/10730",
+      "created_at": "2026-12-02T22:10:29Z",
+      "merged_at": "2026-12-04T21:51:00Z"
+    },
+    {
+      "repo": "ArduPilot/ardupilot",
+      "number": 35441,
+      "title": "Tools: install-prereqs-ubuntu.sh: map LMDE faye and gigi",
+      "state": "open",
+      "url": "https://github.com/ArduPilot/ardupilot/pull/35441",
+      "created_at": "2026-11-29T12:55:31Z",
+      "merged_at": null
+    },
+    {
+      "repo": "riscv/riscv-unified-db",
+      "number": 2886,
+      "title": "data(Svukte): add frozen version 1.0.0",
+      "state": "closed",
+      "url": "https://github.com/riscv/riscv-unified-db/pull/2886",
+      "created_at": "2026-11-29T06:49:31Z",
+      "merged_at": null
+    },
+    {
+      "repo": "karmada-io/karmada",
+      "number": 8127,
+      "title": "fix(install-cli): install without a terminal",
+      "state": "open",
+      "url": "https://github.com/karmada-io/karmada/pull/8127",
+      "created_at": "2026-11-28T21:08:31Z",
+      "merged_at": null
+    },
+    {
+      "repo": "kubescape/kubescape",
+      "number": 5915,
+      "title": "fix(install): accept -v without the leading v",
+      "state": "merged",
+      "url": "https://github.com/kubescape/kubescape/pull/5915",
+      "created_at": "2026-11-28T21:07:33Z",
+      "merged_at": "2026-11-30T10:55:44Z"
+    },
+    {
+      "repo": "opencost/opencost-ui",
+      "number": 320,
+      "title": "fix: keep the UI basename in share links",
+      "state": "open",
+      "url": "https://github.com/opencost/opencost-ui/pull/320",
+      "created_at": "2026-11-28T20:55:30Z",
+      "merged_at": null
+    },
+    {
+      "repo": "WasmEdge/WasmEdge",
+      "number": 5687,
+      "title": "fix(driver): accept subnormal f32 and f64 function arguments",
+      "state": "merged",
+      "url": "https://github.com/WasmEdge/WasmEdge/pull/5687",
+      "created_at": "2026-11-28T16:30:07Z",
+      "merged_at": "2026-12-01T07:24:56Z"
+    },
+    {
+      "repo": "riscv/riscv-isa-explorer",
+      "number": 668,
+      "title": "data: link Smcfiss to its spec and update it to 0.8.1, frozen",
+      "state": "closed",
+      "url": "https://github.com/riscv/riscv-isa-explorer/pull/668",
+      "created_at": "2026-11-28T08:28:08Z",
+      "merged_at": null
+    },
+    {
+      "repo": "riscv/riscv-isa-explorer",
+      "number": 667,
+      "title": "data: set state frozen for Zvbc32e, Zvkgs, Zvdota and Zvbdota",
+      "state": "closed",
+      "url": "https://github.com/riscv/riscv-isa-explorer/pull/667",
+      "created_at": "2026-11-28T08:09:22Z",
+      "merged_at": null
+    },
+    {
+      "repo": "meshery/meshery",
+      "number": 24468,
+      "title": "[Docs] Use the real --orgId flag in environment usage examples",
+      "state": "open",
+      "url": "https://github.com/meshery/meshery/pull/24468",
+      "created_at": "2026-11-27T12:54:53Z",
+      "merged_at": null
+    },
+    {
+      "repo": "opencost/opencost-ui",
+      "number": 319,
+      "title": "fix: sum leftover items correctly in the legacy cloud cost chart",
+      "state": "open",
+      "url": "https://github.com/opencost/opencost-ui/pull/319",
+      "created_at": "2026-11-27T12:16:00Z",
+      "merged_at": null
+    },
+    {
+      "repo": "meshery/meshery",
+      "number": 24310,
+      "title": "[UI] Compute Telemetry $__rate_interval with Grafana's formula",
+      "state": "open",
+      "url": "https://github.com/meshery/meshery/pull/24310",
+      "created_at": "2026-11-25T07:02:07Z",
+      "merged_at": null
+    },
+    {
+      "repo": "FreeCAD/FreeCAD",
+      "number": 33471,
+      "title": "Improve VoiceOver navigation in Preferences dialog",
+      "state": "closed",
+      "url": "https://github.com/FreeCAD/FreeCAD/pull/33471",
+      "created_at": "2026-10-11T19:16:12Z",
+      "merged_at": null
+    },
+    {
+      "repo": "FreeCAD/FreeCAD",
+      "number": 33381,
+      "title": "[Draft] Sketcher: Preselect existing text when editing text in Sketcher",
+      "state": "closed",
+      "url": "https://github.com/FreeCAD/FreeCAD/pull/33381",
+      "created_at": "2026-10-09T21:53:44Z",
+      "merged_at": null
+    },
+    {
+      "repo": "PipedreamHQ/pipedream",
+      "number": 22190,
+      "title": "feat(tawk_to): add MCP actions",
+      "state": "open",
+      "url": "https://github.com/PipedreamHQ/pipedream/pull/22190",
+      "created_at": "2026-10-08T14:05:19Z",
+      "merged_at": null
+    },
+    {
+      "repo": "gnolang/gno",
+      "number": 6304,
+      "title": "fix(markdown): sanitize gno tags after block prefixes",
+      "state": "open",
+      "url": "https://github.com/gnolang/gno/pull/6304",
+      "created_at": "2026-10-08T12:17:31Z",
+      "merged_at": null
+    }
+  ]
+}

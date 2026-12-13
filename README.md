@@ -16,13 +16,16 @@
 <a id="about"></a>
 ## 👨‍💻 About Me
 
-I am a **B.Tech student specializing in Artificial Intelligence & Machine Learning**, focused on building reliable full-stack applications, practicing algorithmic problem-solving, and actively contributing to open-source software.
+<p align="center">
+  <img src="./assets/live-stats.svg" alt="Live open-source stats" width="100%" />
+</p>
 
-- 🎓 **Studies:** B.Tech in Artificial Intelligence & Machine Learning.
-- ⚙️ **Engineering Focus:** Writing modular, well-tested systems with clear separation of concerns.
-- 🧩 **DSA & Problem Solving:** Actively practicing Data Structures & Algorithms in modern C++ with an eye toward ICPC.
-- 🤖 **Practical AI/ML:** Developing autonomous agent loops, context-aware reasoning pipelines, and cognitive models.
-- 🌐 **Open Source Goals:** Building consistent contributions across established ecosystems and preparing for **GSoC** and **LFX Mentorship**.
+I'm a **B.Tech AI &amp; ML student** who learns by shipping fixes into real, production open-source codebases. Most of my upstream work lands in **[Kubescape](https://github.com/kubescape/kubescape)** (CNCF Kubernetes security), along with **WasmEdge**, **Music Blocks**, **Karmada**, **Meshery**, **OpenCost** and **ArduPilot**.
+
+- 🔐 **Cloud-native &amp; Go:** installer, SARIF/GitLab output, LSP hover, posture diff and auto-fix bugs in Kubescape, each with tests and before/after evidence.
+- 🤖 **Applied AI:** autonomous agent loops, multi-provider LLM routing and RAG pipelines in Python.
+- 🧩 **DSA:** modern C++ problem-solving on Codeforces and CodeChef, aiming for ICPC.
+- 🎯 **Next:** GSoC and LFX Mentorship.
 
 <br/>
 
@@ -182,15 +185,53 @@ I am a **B.Tech student specializing in Artificial Intelligence & Machine Learni
 <a id="open-source"></a>
 ## 🌐 Open-Source Contributions
 
-Real pull requests and contributions across external open-source repositories:
+Every number, title and status below is pulled straight from GitHub. A workflow re-syncs it every 4 hours, so nothing here is typed by hand.
 
-| Project / Upstream | Contribution Summary &amp; Pull Request | Verified Status |
-| :--- | :--- | :---: |
-| [`gnolang/gno`](https://github.com/gnolang/gno) | [**PR #6304**](https://github.com/gnolang/gno/pull/6304): Sanitized Gno tags after block prefixes in blockchain markdown parser | <img src="https://img.shields.io/badge/Open-238636?style=flat-square&logo=github&logoColor=white" alt="Open" /> |
-| [`FreeCAD/FreeCAD`](https://github.com/FreeCAD/FreeCAD) | [**PR #33471**](https://github.com/FreeCAD/FreeCAD/pull/33471): Enhanced VoiceOver screen reader navigation in Qt Preferences dialog | <img src="https://img.shields.io/badge/Open-238636?style=flat-square&logo=github&logoColor=white" alt="Open" /> |
-| [`PipedreamHQ/pipedream`](https://github.com/PipedreamHQ/pipedream) | [**PR #22190**](https://github.com/PipedreamHQ/pipedream/pull/22190): Added Model Context Protocol (MCP) action tools for Tawk.to live chat | <img src="https://img.shields.io/badge/Open-238636?style=flat-square&logo=github&logoColor=white" alt="Open" /> |
-| [`Student Management`](https://github.com/vikash2006-dot/Student-Management-System) | [**PR #13**](https://github.com/vikash2006-dot/Student-Management-System/pull/13): Role-based access control &amp; [**PR #12**](https://github.com/vikash2006-dot/Student-Management-System/pull/12): Student record deletion | <img src="https://img.shields.io/badge/Merged-8957E5?style=flat-square&logo=github&logoColor=white" alt="Merged" /> |
-| [`vikas0799/shopsphere`](https://github.com/vikas0799/shopsphere) | [**11 PRs (#183–#197)**](https://github.com/vikas0799/shopsphere/pull/183): Pincode validation, search debounce, DB order totals, stock reduction, CI, dark mode | <img src="https://img.shields.io/badge/Submitted-0366D6?style=flat-square&logo=github&logoColor=white" alt="Submitted" /> |
+<p align="center">
+  <img src="./assets/live-projects.svg" alt="Pull requests per upstream project" width="100%" />
+</p>
+
+<!-- LIVE-OSS:START -->
+<sub>🔄 Auto-generated from the GitHub API by a scheduled workflow · last sync **13 Dec 2026, 09:23 UTC**</sub>
+
+### ✅ Merged (13)
+
+| Project | Pull request | Status | Date |
+| :-- | :-- | :-: | :-: |
+| [`kubescape/kubescape`](https://github.com/kubescape/kubescape) | [#6596](https://github.com/kubescape/kubescape/pull/6596) fix(fix): keep a JSON manifest's numbers as written when a fix adds a field | ![merged](https://img.shields.io/badge/merged-8957E5?style=flat-square&logo=github&logoColor=white) | 11 Dec 2026 |
+| [`kubescape/kubescape`](https://github.com/kubescape/kubescape) | [#6594](https://github.com/kubescape/kubescape/pull/6594) fix(fix): keep a JSON manifest's line breaks and tab indentation | ![merged](https://img.shields.io/badge/merged-8957E5?style=flat-square&logo=github&logoColor=white) | 11 Dec 2026 |
+| [`kubescape/kubescape`](https://github.com/kubescape/kubescape) | [#6479](https://github.com/kubescape/kubescape/pull/6479) fix(diff): accept reports that kubescape decrypt has restored | ![merged](https://img.shields.io/badge/merged-8957E5?style=flat-square&logo=github&logoColor=white) | 10 Dec 2026 |
+| [`kubescape/kubescape`](https://github.com/kubescape/kubescape) | [#6463](https://github.com/kubescape/kubescape/pull/6463) fix(printer): keep standard alternative output extensions | ![merged](https://img.shields.io/badge/merged-8957E5?style=flat-square&logo=github&logoColor=white) | 09 Dec 2026 |
+| [`kubescape/kubescape`](https://github.com/kubescape/kubescape) | [#6430](https://github.com/kubescape/kubescape/pull/6430) fix(lsp): keep the namespace out of the workload code span in hover | ![merged](https://img.shields.io/badge/merged-8957E5?style=flat-square&logo=github&logoColor=white) | 09 Dec 2026 |
+| [`kubescape/kubescape`](https://github.com/kubescape/kubescape) | [#6402](https://github.com/kubescape/kubescape/pull/6402) fix(diff): write empty posture diff buckets as [] instead of null | ![merged](https://img.shields.io/badge/merged-8957E5?style=flat-square&logo=github&logoColor=white) | 08 Dec 2026 |
+| [`kubescape/kubescape`](https://github.com/kubescape/kubescape) | [#6364](https://github.com/kubescape/kubescape/pull/6364) fix(vap): reject an empty --namespace, --label or --resource-rule in create-policy-binding | ![merged](https://img.shields.io/badge/merged-8957E5?style=flat-square&logo=github&logoColor=white) | 07 Dec 2026 |
+| [`kubescape/kubescape`](https://github.com/kubescape/kubescape) | [#6317](https://github.com/kubescape/kubescape/pull/6317) fix(github-actions): reject symlinked parent directories in the step summary path | ![merged](https://img.shields.io/badge/merged-8957E5?style=flat-square&logo=github&logoColor=white) | 07 Dec 2026 |
+| [`kubescape/kubescape`](https://github.com/kubescape/kubescape) | [#6321](https://github.com/kubescape/kubescape/pull/6321) fix(printer): anchor a finding with no path at its own document in SARIF and GitLab SAST | ![merged](https://img.shields.io/badge/merged-8957E5?style=flat-square&logo=github&logoColor=white) | 07 Dec 2026 |
+| [`kubescape/kubescape`](https://github.com/kubescape/kubescape) | [#6159](https://github.com/kubescape/kubescape/pull/6159) fix(install): keep %VAR% entries in the user Path on Windows | ![merged](https://img.shields.io/badge/merged-8957E5?style=flat-square&logo=github&logoColor=white) | 05 Dec 2026 |
+| [`sugarlabs/musicblocks`](https://github.com/sugarlabs/musicblocks) | [#10730](https://github.com/sugarlabs/musicblocks/pull/10730) fix(blocks): expand the first slot of LeftBlock arg blocks (Fixes #10727) | ![merged](https://img.shields.io/badge/merged-8957E5?style=flat-square&logo=github&logoColor=white) | 04 Dec 2026 |
+| [`WasmEdge/WasmEdge`](https://github.com/WasmEdge/WasmEdge) | [#5687](https://github.com/WasmEdge/WasmEdge/pull/5687) fix(driver): accept subnormal f32 and f64 function arguments | ![merged](https://img.shields.io/badge/merged-8957E5?style=flat-square&logo=github&logoColor=white) | 01 Dec 2026 |
+| [`kubescape/kubescape`](https://github.com/kubescape/kubescape) | [#5915](https://github.com/kubescape/kubescape/pull/5915) fix(install): accept -v without the leading v | ![merged](https://img.shields.io/badge/merged-8957E5?style=flat-square&logo=github&logoColor=white) | 30 Nov 2026 |
+
+<details>
+<summary><b>🟢 In review (12)</b> — click to expand</summary>
+
+| Project | Pull request | Status | Date |
+| :-- | :-- | :-: | :-: |
+| [`kubescape/kubescape`](https://github.com/kubescape/kubescape) | [#6667](https://github.com/kubescape/kubescape/pull/6667) fix(fix): keep the end of a JSON manifest as written when a fix adds a field | ![open](https://img.shields.io/badge/open-238636?style=flat-square&logo=github&logoColor=white) | 12 Dec 2026 |
+| [`kubescape/kubescape`](https://github.com/kubescape/kubescape) | [#6665](https://github.com/kubescape/kubescape/pull/6665) fix(fix): fix a JSON manifest saved with a UTF-8 byte order mark | ![open](https://img.shields.io/badge/open-238636?style=flat-square&logo=github&logoColor=white) | 12 Dec 2026 |
+| [`kubescape/kubescape`](https://github.com/kubescape/kubescape) | [#6510](https://github.com/kubescape/kubescape/pull/6510) fix(fix): keep fixing documents that sit beside a List | ![open](https://img.shields.io/badge/open-238636?style=flat-square&logo=github&logoColor=white) | 10 Dec 2026 |
+| [`kubescape/operator`](https://github.com/kubescape/operator) | [#640](https://github.com/kubescape/operator/pull/640) fix(watcher): stop the OperatorCommand watcher when its context is canceled | ![open](https://img.shields.io/badge/open-238636?style=flat-square&logo=github&logoColor=white) | 05 Dec 2026 |
+| [`ArduPilot/ardupilot`](https://github.com/ArduPilot/ardupilot) | [#35441](https://github.com/ArduPilot/ardupilot/pull/35441) Tools: install-prereqs-ubuntu.sh: map LMDE faye and gigi | ![open](https://img.shields.io/badge/open-238636?style=flat-square&logo=github&logoColor=white) | 29 Nov 2026 |
+| [`karmada-io/karmada`](https://github.com/karmada-io/karmada) | [#8127](https://github.com/karmada-io/karmada/pull/8127) fix(install-cli): install without a terminal | ![open](https://img.shields.io/badge/open-238636?style=flat-square&logo=github&logoColor=white) | 28 Nov 2026 |
+| [`opencost/opencost-ui`](https://github.com/opencost/opencost-ui) | [#320](https://github.com/opencost/opencost-ui/pull/320) fix: keep the UI basename in share links | ![open](https://img.shields.io/badge/open-238636?style=flat-square&logo=github&logoColor=white) | 28 Nov 2026 |
+| [`meshery/meshery`](https://github.com/meshery/meshery) | [#24468](https://github.com/meshery/meshery/pull/24468) [Docs] Use the real --orgId flag in environment usage examples | ![open](https://img.shields.io/badge/open-238636?style=flat-square&logo=github&logoColor=white) | 27 Nov 2026 |
+| [`opencost/opencost-ui`](https://github.com/opencost/opencost-ui) | [#319](https://github.com/opencost/opencost-ui/pull/319) fix: sum leftover items correctly in the legacy cloud cost chart | ![open](https://img.shields.io/badge/open-238636?style=flat-square&logo=github&logoColor=white) | 27 Nov 2026 |
+| [`meshery/meshery`](https://github.com/meshery/meshery) | [#24310](https://github.com/meshery/meshery/pull/24310) [UI] Compute Telemetry $__rate_interval with Grafana's formula | ![open](https://img.shields.io/badge/open-238636?style=flat-square&logo=github&logoColor=white) | 25 Nov 2026 |
+| [`PipedreamHQ/pipedream`](https://github.com/PipedreamHQ/pipedream) | [#22190](https://github.com/PipedreamHQ/pipedream/pull/22190) feat(tawk_to): add MCP actions | ![open](https://img.shields.io/badge/open-238636?style=flat-square&logo=github&logoColor=white) | 08 Oct 2026 |
+| [`gnolang/gno`](https://github.com/gnolang/gno) | [#6304](https://github.com/gnolang/gno/pull/6304) fix(markdown): sanitize gno tags after block prefixes | ![open](https://img.shields.io/badge/open-238636?style=flat-square&logo=github&logoColor=white) | 08 Oct 2026 |
+
+</details>
+<!-- LIVE-OSS:END -->
 
 <br/>
 
@@ -204,13 +245,17 @@ Real pull requests and contributions across external open-source repositories:
 ## 📊 GitHub Analytics
 
 <p align="center">
-  <a href="https://github.com/nikhil-singh91">
-    <img src="https://github-readme-stats.vercel.app/api?username=nikhil-singh91&show_icons=true&theme=tokyonight&hide_border=true&bg_color=080C16&title_color=38BDF8&icon_color=818CF8&text_color=94A3B8" alt="GitHub Stats" width="49%" />
-  </a>
-  <a href="https://github.com/nikhil-singh91">
-    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=nikhil-singh91&layout=compact&theme=tokyonight&hide_border=true&bg_color=080C16&title_color=38BDF8&text_color=94A3B8&card_width=467" alt="Top Languages" width="49%" />
-  </a>
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=nikhil-singh91&theme=tokyonight&hide_border=true&background=080C16&ring=818CF8&fire=38BDF8&currStreakLabel=38BDF8&sideLabels=94A3B8&dates=64748B&currStreakNum=F1F5F9&sideNums=F1F5F9" alt="GitHub streak" width="100%" />
 </p>
+
+<p align="center">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=nikhil-singh91&bg_color=080C16&color=94A3B8&line=818CF8&point=38BDF8&area=true&area_color=818CF8&hide_border=true&custom_title=Contributions%20over%20the%20last%2031%20days" alt="Contribution graph" width="100%" />
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nikhil-singh91/nikhil-singh91/output/snake-dark.svg" />
+  <img src="https://raw.githubusercontent.com/nikhil-singh91/nikhil-singh91/output/snake.svg" alt="Contribution snake" width="100%" />
+</picture>
 
 <br/>
 
@@ -227,7 +272,7 @@ Feel free to connect, collaborate, or discuss software engineering and open-sour
 
 <div align="center">
 
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/nikhil-singh91) &nbsp; [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nikhil-singh-645964381/) &nbsp; [![Codeforces](https://img.shields.io/badge/Codeforces-1F8ACB?style=flat-square&logo=codeforces&logoColor=white)](https://codeforces.com/profile/nikhil.singh91) &nbsp; [![CodeChef](https://img.shields.io/badge/CodeChef-5B4638?style=flat-square&logo=codechef&logoColor=white)](https://www.codechef.com/users/nik_901) &nbsp; [![Email](https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:nikhil.singh22july@gmail.com)
+[![Portfolio](https://img.shields.io/badge/Portfolio-live-38BDF8?style=flat-square&logo=vercel&logoColor=white)](https://my-personal-portfolio-weld-pi.vercel.app) &nbsp; [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/nikhil-singh91) &nbsp; [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nikhil-singh-645964381/) &nbsp; [![Codeforces](https://img.shields.io/badge/Codeforces-1F8ACB?style=flat-square&logo=codeforces&logoColor=white)](https://codeforces.com/profile/nikhil.singh91) &nbsp; [![CodeChef](https://img.shields.io/badge/CodeChef-5B4638?style=flat-square&logo=codechef&logoColor=white)](https://www.codechef.com/users/nik_901) &nbsp; [![Email](https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:nikhil.singh22july@gmail.com)
 
 </div>
 
@@ -236,6 +281,6 @@ Feel free to connect, collaborate, or discuss software engineering and open-sour
 ---
 
 <div align="center">
-  <sub>Designed with care • Built for modern engineering • Verified from source</sub>
+  <sub>Stats, PR tables and graphs on this page update automatically from the GitHub API</sub>
 </div>
 
