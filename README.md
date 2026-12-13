@@ -192,7 +192,7 @@ Every number, title and status below is pulled straight from GitHub. A workflow 
 </p>
 
 <!-- LIVE-OSS:START -->
-<sub>🔄 Auto-generated from the GitHub API by a scheduled workflow · last sync **13 Dec 2026, 09:23 UTC**</sub>
+<sub>🔄 Auto-generated from the GitHub API by a scheduled workflow · last sync **13 Dec 2026, 09:28 UTC**</sub>
 
 ### ✅ Merged (13)
 
@@ -245,11 +245,7 @@ Every number, title and status below is pulled straight from GitHub. A workflow 
 ## 📊 GitHub Analytics
 
 <p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=nikhil-singh91&theme=tokyonight&hide_border=true&background=080C16&ring=818CF8&fire=38BDF8&currStreakLabel=38BDF8&sideLabels=94A3B8&dates=64748B&currStreakNum=F1F5F9&sideNums=F1F5F9" alt="GitHub streak" width="100%" />
-</p>
-
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=nikhil-singh91&bg_color=080C16&color=94A3B8&line=818CF8&point=38BDF8&area=true&area_color=818CF8&hide_border=true&custom_title=Contributions%20over%20the%20last%2031%20days" alt="Contribution graph" width="100%" />
+  <img src="./assets/live-activity.svg" alt="Contribution activity and streaks" width="100%" />
 </p>
 
 <picture>

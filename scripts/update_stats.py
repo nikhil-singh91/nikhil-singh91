@@ -4,6 +4,7 @@
 Writes:
   assets/live-stats.svg     headline numbers (merged / open PRs, projects, contributions)
   assets/live-projects.svg  merged and open PRs per upstream project
+  assets/live-activity.svg  contribution calendar and streaks
   data/stats.json           the same data, machine-readable (the portfolio reads it)
   README.md                 the block between <!-- LIVE-OSS:START --> and <!-- LIVE-OSS:END -->
 
@@ -79,16 +80,40 @@ def classify(item: dict) -> dict:
     }
 
 
-def contributions_last_year() -> int | None:
+def contribution_calendar() -> dict | None:
     if not TOKEN:
         return None
-    query = "query($l:String!){user(login:$l){contributionsCollection{contributionCalendar{totalContributions}}}}"
+    query = (
+        "query($l:String!){user(login:$l){contributionsCollection{contributionCalendar{"
+        "totalContributions weeks{contributionDays{date contributionCount}}}}}}"
+    )
     try:
         res = request(f"{API}/graphql", {"query": query, "variables": {"l": USER}})
-        return res["data"]["user"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]
-    except Exception as exc:  # the card still renders without it
-        print(f"contributions: {exc}", file=sys.stderr)
+        cal = res["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+    except Exception as exc:  # the cards still render without it
+        print(f"calendar: {exc}", file=sys.stderr)
         return None
+    days = [(d["date"], d["contributionCount"]) for w in cal["weeks"] for d in w["contributionDays"]]
+    # Current streak: today may still be empty, so start from yesterday in that case.
+    i = len(days) - 1
+    if days and days[i][1] == 0:
+        i -= 1
+    current = 0
+    while i >= 0 and days[i][1] > 0:
+        current += 1
+        i -= 1
+    longest = run = 0
+    for _, c in days:
+        run = run + 1 if c else 0
+        longest = max(longest, run)
+    return {
+        "total": cal["totalContributions"],
+        "current_streak": current,
+        "longest_streak": longest,
+        "active_days": sum(1 for _, c in days if c),
+        "weeks": [[d["contributionCount"] for d in w["contributionDays"]] for w in cal["weeks"]],
+        "best_day": max(days, key=lambda d: d[1]) if days else None,
+    }
 
 
 # ── SVG ───────────────────────────────────────────────────────────────
@@ -192,6 +217,50 @@ def projects_svg(rows: list[tuple[str, int, int]], stamp: str) -> str:
     return "\n".join(out)
 
 
+def activity_svg(cal: dict, stamp: str) -> str:
+    W, H = 1000, 250
+    cell, gap = 13, 3
+    weeks = cal["weeks"][-53:]
+    grid_w = len(weeks) * (cell + gap)
+    gx, gy = (W - grid_w) / 2 + 1, 112
+    peak = max([c for w in weeks for c in w] or [1]) or 1
+    shades = ["#111827", "#1E3A5F", "#3B5BDB", "#818CF8", "#C4B5FD"]
+
+    def shade(c: int) -> str:
+        return shades[0] if c == 0 else shades[min(4, 1 + int(3 * c / peak))]
+
+    tiles = [
+        ("CURRENT STREAK", f'{cal["current_streak"]} days', GREEN),
+        ("LONGEST STREAK", f'{cal["longest_streak"]} days', VIOLET),
+        ("ACTIVE DAYS", str(cal["active_days"]), SKY),
+        ("LAST 12 MONTHS", f'{cal["total"]} contributions', INDIGO),
+    ]
+    out = [
+        f'<svg width="100%" viewBox="0 0 {W} {H}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Contribution activity: {cal["total"]} contributions in the last year">',
+        f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="14" fill="{BG}" stroke="{LINE}"/>',
+        f'<text x="24" y="38" font-family="{FONT}" font-size="13" fill="{SKY}" letter-spacing="2">CONTRIBUTION ACTIVITY</text>',
+        live_badge(W - 330, 38, stamp),
+    ]
+    for i, (label, value, color) in enumerate(tiles):
+        x = 24 + i * 238
+        out.append(
+            f'<text x="{x}" y="70" font-family="{FONT}" font-size="10" fill="{MUTED}" letter-spacing="1.5">{label}</text>'
+            f'<text x="{x}" y="94" font-family="{SANS}" font-size="20" font-weight="700" fill="{color}">{esc(value)}</text>'
+        )
+    for wi, week in enumerate(weeks):
+        for di, c in enumerate(week):
+            x = gx + wi * (cell + gap)
+            y = gy + di * (cell + gap)
+            out.append(f'<rect x="{x:.1f}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{shade(c)}"/>')
+    lx = W - 24 - 5 * 16 - 70
+    out.append(f'<text x="{lx}" y="{H-8}" font-family="{FONT}" font-size="10" fill="{MUTED}">less</text>')
+    for k, col in enumerate(shades):
+        out.append(f'<rect x="{lx + 32 + k*16}" y="{H-18}" width="11" height="11" rx="2" fill="{col}"/>')
+    out.append(f'<text x="{lx + 32 + 5*16 + 4}" y="{H-8}" font-family="{FONT}" font-size="10" fill="{MUTED}">more</text>')
+    out.append("</svg>")
+    return "\n".join(out)
+
+
 # ── README block ──────────────────────────────────────────────────────
 
 STATE_BADGE = {
@@ -260,6 +329,7 @@ def main() -> None:
     )
 
     now = datetime.now(timezone.utc)
+    cal = contribution_calendar()
     stats = {
         "user": USER,
         "updated_at": now.isoformat(timespec="seconds"),
@@ -268,12 +338,17 @@ def main() -> None:
         "open": sum(1 for p in prs if p["state"] in ("open", "draft")),
         "closed_unmerged": sum(1 for p in prs if p["state"] == "closed"),
         "projects": len({p["repo"].split("/")[0] for p in prs if p["state"] in ("merged", "open", "draft")}),
-        "contributions": contributions_last_year(),
+        "contributions": None,
+        "streak": {k: cal[k] for k in ("current_streak", "longest_streak", "active_days")} if cal else None,
         "per_repo": [{"repo": r, "merged": m, "open": o} for r, m, o in rows],
         "prs": prs,
     }
 
+    if cal:
+        stats["contributions"] = cal["total"]
     (ROOT / "assets").mkdir(exist_ok=True)
+    if cal:
+        (ROOT / "assets/live-activity.svg").write_text(activity_svg(cal, stats["updated_human"]))
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "assets/live-stats.svg").write_text(stats_svg(stats))
     (ROOT / "assets/live-projects.svg").write_text(projects_svg(rows, stats["updated_human"]))
