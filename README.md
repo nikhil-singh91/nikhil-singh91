@@ -5,7 +5,7 @@ B.Tech AI &amp; ML student and open-source contributor. I spend most of my time 
 [Portfolio](https://my-personal-portfolio-weld-pi.vercel.app) · [LinkedIn](https://www.linkedin.com/in/nikhil-singh-645964381/) · [Codeforces](https://codeforces.com/profile/nikhil.singh91) · [CodeChef](https://www.codechef.com/users/nik_901) · [Email](mailto:nikhil.singh22july@gmail.com)
 
 <!-- STATS:START -->
-| **13** | **12** | **9** | **185** |
+| **13** | **12** | **9** | **186** |
 |:-:|:-:|:-:|:-:|
 | PRs merged | PRs in review | projects | contributions this year |
 <!-- STATS:END -->
