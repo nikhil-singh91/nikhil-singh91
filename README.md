@@ -5,7 +5,7 @@ B.Tech AI &amp; ML student and open-source contributor. I spend most of my time 
 [Portfolio](https://my-personal-portfolio-weld-pi.vercel.app) · [LinkedIn](https://www.linkedin.com/in/nikhil-singh-645964381/) · [Codeforces](https://codeforces.com/profile/nikhil.singh91) · [CodeChef](https://www.codechef.com/users/nik_901) · [Email](mailto:nikhil.singh22july@gmail.com)
 
 <!-- STATS:START -->
-| **13** | **12** | **9** | **186** |
+| **15** | **10** | **9** | **188** |
 |:-:|:-:|:-:|:-:|
 | PRs merged | PRs in review | projects | contributions this year |
 <!-- STATS:END -->
@@ -17,8 +17,10 @@ B.Tech AI &amp; ML student and open-source contributor. I spend most of my time 
 [Kubescape](https://github.com/kubescape) is an open-source Kubernetes security platform (CNCF) that scans clusters, YAML and CI pipelines for misconfigurations and vulnerabilities. I work mostly in Go across the CLI: the installer, SARIF and GitLab SAST output, the language server, posture `diff`, and the `fix` engine that patches manifests. Every PR ships with regression tests and before/after output.
 
 <!-- KUBESCAPE:START -->
-**11 merged** · **4 in review**
+**13 merged** · **2 in review**
 
+- ✅ [fix(fix): keep the end of a JSON manifest as written when a fix adds a field](https://github.com/kubescape/kubescape/pull/6667) <sub>#6667 · Dec 2026</sub>
+- ✅ [fix(fix): fix a JSON manifest saved with a UTF-8 byte order mark](https://github.com/kubescape/kubescape/pull/6665) <sub>#6665 · Dec 2026</sub>
 - ✅ [fix(fix): keep a JSON manifest's numbers as written when a fix adds a field](https://github.com/kubescape/kubescape/pull/6596) <sub>#6596 · Dec 2026</sub>
 - ✅ [fix(fix): keep a JSON manifest's line breaks and tab indentation](https://github.com/kubescape/kubescape/pull/6594) <sub>#6594 · Dec 2026</sub>
 - ✅ [fix(diff): accept reports that kubescape decrypt has restored](https://github.com/kubescape/kubescape/pull/6479) <sub>#6479 · Dec 2026</sub>
@@ -32,10 +34,8 @@ B.Tech AI &amp; ML student and open-source contributor. I spend most of my time 
 - ✅ [fix(install): accept -v without the leading v](https://github.com/kubescape/kubescape/pull/5915) <sub>#5915 · Nov 2026</sub>
 
 <details>
-<summary>In review (4)</summary>
+<summary>In review (2)</summary>
 
-- 🟢 [fix(fix): keep the end of a JSON manifest as written when a fix adds a field](https://github.com/kubescape/kubescape/pull/6667) <sub>#6667</sub>
-- 🟢 [fix(fix): fix a JSON manifest saved with a UTF-8 byte order mark](https://github.com/kubescape/kubescape/pull/6665) <sub>#6665</sub>
 - 🟢 [fix(fix): keep fixing documents that sit beside a List](https://github.com/kubescape/kubescape/pull/6510) <sub>#6510</sub>
 - 🟢 [fix(watcher): stop the OperatorCommand watcher when its context is canceled](https://github.com/kubescape/operator/pull/640) <sub>#640</sub> <sub>kubescape/operator</sub>
 
@@ -80,5 +80,5 @@ B.Tech AI &amp; ML student and open-source contributor. I spend most of my time 
 </picture>
 
 <!-- UPDATED:START -->
-<sub>Numbers and PR lists update automatically from the GitHub API · last sync 14 Dec 2026, 03:49 UTC</sub>
+<sub>Numbers and PR lists update automatically from the GitHub API · last sync 14 Dec 2026, 20:59 UTC</sub>
 <!-- UPDATED:END -->
