@@ -1,10 +1,10 @@
 {
   "user": "nikhil-singh91",
-  "updated_at": "2026-12-17T05:58:33+00:00",
-  "updated_human": "17 Dec 2026, 05:58 UTC",
+  "updated_at": "2026-12-17T15:08:31+00:00",
+  "updated_human": "17 Dec 2026, 15:08 UTC",
   "merged": 15,
-  "open": 10,
-  "closed_unmerged": 6,
+  "open": 9,
+  "closed_unmerged": 7,
   "projects": 9,
   "contributions": 188,
   "streak": {
@@ -16,7 +16,7 @@
     {
       "repo": "kubescape/kubescape",
       "merged": 13,
-      "open": 1
+      "open": 0
     },
     {
       "repo": "sugarlabs/musicblocks",
@@ -105,7 +105,7 @@
       "repo": "kubescape/kubescape",
       "number": 6510,
       "title": "fix(fix): keep fixing documents that sit beside a List",
-      "state": "open",
+      "state": "closed",
       "url": "https://github.com/kubescape/kubescape/pull/6510",
       "created_at": "2026-12-10T06:13:46Z",
       "merged_at": null
