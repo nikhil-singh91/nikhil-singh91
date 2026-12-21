@@ -124,7 +124,7 @@ I'm a B.Tech AI &amp; ML student who learns by shipping fixes into production op
 
 <p align="center">
 <!-- ACTIVITY:START -->
-<sub>**188** contributions in the last year · **39** active days · longest streak **10** days · current streak **0** days</sub>
+<sub>**189** contributions in the last year · **42** active days · longest streak **10** days · current streak **1** days</sub>
 <!-- ACTIVITY:END -->
 </p>
 
