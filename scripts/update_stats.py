@@ -412,13 +412,17 @@ def other_block(prs: list[dict]) -> str:
     return "\n".join(lines)
 
 
+def plural(n: int) -> str:
+    return "day" if n == 1 else "days"
+
+
 def activity_block(stats: dict) -> str:
     st = stats.get("streak")
     if not st:
         return ""
     return (
         f"<sub><b>{stats['contributions']}</b> contributions in the last year · <b>{st['active_days']}</b> active days · "
-        f"longest streak <b>{st['longest_streak']}</b> days · current streak <b>{st['current_streak']}</b> days</sub>"
+        f"longest streak <b>{st['longest_streak']}</b> {plural(st['longest_streak'])} · current streak <b>{st['current_streak']}</b> {plural(st['current_streak'])}</sub>"
     )
 
 
