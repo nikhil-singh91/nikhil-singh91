@@ -1,75 +1,119 @@
-## Hi, I'm Nikhil 👋
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg" />
+  <img src="./assets/header-light.svg" alt="Nikhil Singh — open-source contributor to Kubescape (CNCF)" width="100%" />
+</picture>
 
-B.Tech AI &amp; ML student and open-source contributor. I spend most of my time fixing bugs in **[Kubescape](https://github.com/kubescape/kubescape)**, a CNCF Kubernetes security platform, and I'm working toward **LFX Mentorship** with it.
+<p align="center">
+  <a href="https://my-personal-portfolio-weld-pi.vercel.app"><img src="https://img.shields.io/badge/Portfolio-4F46E5?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" /></a>
+  <a href="https://www.linkedin.com/in/nikhil-singh-645964381/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+  <a href="https://codeforces.com/profile/nikhil.singh91"><img src="https://img.shields.io/badge/Codeforces-1F8ACB?style=for-the-badge&logo=codeforces&logoColor=white" alt="Codeforces" /></a>
+  <a href="https://www.codechef.com/users/nik_901"><img src="https://img.shields.io/badge/CodeChef-5B4638?style=for-the-badge&logo=codechef&logoColor=white" alt="CodeChef" /></a>
+  <a href="mailto:nikhil.singh22july@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+</p>
 
-[Portfolio](https://my-personal-portfolio-weld-pi.vercel.app) · [LinkedIn](https://www.linkedin.com/in/nikhil-singh-645964381/) · [Codeforces](https://codeforces.com/profile/nikhil.singh91) · [CodeChef](https://www.codechef.com/users/nik_901) · [Email](mailto:nikhil.singh22july@gmail.com)
+### 👋 About me
 
-<!-- STATS:START -->
-| **15** | **9** | **9** | **188** |
-|:-:|:-:|:-:|:-:|
-| PRs merged | PRs in review | projects | contributions this year |
-<!-- STATS:END -->
+I'm a B.Tech AI &amp; ML student who learns by shipping fixes into production open-source code. Most of that work goes into **[Kubescape](https://github.com/kubescape/kubescape)**, the CNCF Kubernetes security platform, where I'm working toward **LFX Mentorship**.
 
----
+- 🔐 **Now:** fixing bugs across Kubescape's Go CLI, each with regression tests and before/after output
+- 🤖 **Building:** AI agents and RAG pipelines in Python
+- 🧩 **Practising:** DSA in modern C++ on Codeforces and CodeChef
+- 🎯 **Next:** LFX Mentorship and GSoC
 
-### 🛡️ Kubescape — my primary LFX organization
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg" />
+  <img src="./assets/stats-light.svg" alt="Open-source impact: PRs merged, in review, organizations and contributions" width="100%" />
+</picture>
 
-[Kubescape](https://github.com/kubescape) is an open-source Kubernetes security platform (CNCF) that scans clusters, YAML and CI pipelines for misconfigurations and vulnerabilities. I work mostly in Go across the CLI: the installer, SARIF and GitLab SAST output, the language server, posture `diff`, and the `fix` engine that patches manifests. Every PR ships with regression tests and before/after output.
+### 🛡️ Kubescape spotlight
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/kubescape-dark.svg" />
+  <img src="./assets/kubescape-light.svg" alt="Kubescape: merged pull requests, weekly merges and areas worked on" width="100%" />
+</picture>
+
+[Kubescape](https://github.com/kubescape) scans Kubernetes clusters, YAML and CI pipelines for misconfigurations and vulnerabilities. I work across its CLI: the installer, SARIF and GitLab SAST output, the language server, posture `diff`, admission-policy bindings and the `fix` engine that patches manifests in place.
 
 <!-- KUBESCAPE:START -->
-**13 merged** · **1 in review**
+<details>
+<summary><b>All 13 merged Kubescape PRs</b></summary>
 
-- ✅ [fix(fix): keep the end of a JSON manifest as written when a fix adds a field](https://github.com/kubescape/kubescape/pull/6667) <sub>#6667 · Dec 2026</sub>
-- ✅ [fix(fix): fix a JSON manifest saved with a UTF-8 byte order mark](https://github.com/kubescape/kubescape/pull/6665) <sub>#6665 · Dec 2026</sub>
-- ✅ [fix(fix): keep a JSON manifest's numbers as written when a fix adds a field](https://github.com/kubescape/kubescape/pull/6596) <sub>#6596 · Dec 2026</sub>
-- ✅ [fix(fix): keep a JSON manifest's line breaks and tab indentation](https://github.com/kubescape/kubescape/pull/6594) <sub>#6594 · Dec 2026</sub>
-- ✅ [fix(diff): accept reports that kubescape decrypt has restored](https://github.com/kubescape/kubescape/pull/6479) <sub>#6479 · Dec 2026</sub>
-- ✅ [fix(printer): keep standard alternative output extensions](https://github.com/kubescape/kubescape/pull/6463) <sub>#6463 · Dec 2026</sub>
-- ✅ [fix(lsp): keep the namespace out of the workload code span in hover](https://github.com/kubescape/kubescape/pull/6430) <sub>#6430 · Dec 2026</sub>
-- ✅ [fix(diff): write empty posture diff buckets as [] instead of null](https://github.com/kubescape/kubescape/pull/6402) <sub>#6402 · Dec 2026</sub>
-- ✅ [fix(vap): reject an empty --namespace, --label or --resource-rule in create-policy-binding](https://github.com/kubescape/kubescape/pull/6364) <sub>#6364 · Dec 2026</sub>
-- ✅ [fix(github-actions): reject symlinked parent directories in the step summary path](https://github.com/kubescape/kubescape/pull/6317) <sub>#6317 · Dec 2026</sub>
-- ✅ [fix(printer): anchor a finding with no path at its own document in SARIF and GitLab SAST](https://github.com/kubescape/kubescape/pull/6321) <sub>#6321 · Dec 2026</sub>
-- ✅ [fix(install): keep %VAR% entries in the user Path on Windows](https://github.com/kubescape/kubescape/pull/6159) <sub>#6159 · Dec 2026</sub>
-- ✅ [fix(install): accept -v without the leading v](https://github.com/kubescape/kubescape/pull/5915) <sub>#5915 · Nov 2026</sub>
+| PR | What it fixes | Merged |
+| :-- | :-- | :-: |
+| [#6667](https://github.com/kubescape/kubescape/pull/6667) | fix(fix): keep the end of a JSON manifest as written when a fix adds a field | 14 Dec 2026 |
+| [#6665](https://github.com/kubescape/kubescape/pull/6665) | fix(fix): fix a JSON manifest saved with a UTF-8 byte order mark | 14 Dec 2026 |
+| [#6596](https://github.com/kubescape/kubescape/pull/6596) | fix(fix): keep a JSON manifest's numbers as written when a fix adds a field | 11 Dec 2026 |
+| [#6594](https://github.com/kubescape/kubescape/pull/6594) | fix(fix): keep a JSON manifest's line breaks and tab indentation | 11 Dec 2026 |
+| [#6479](https://github.com/kubescape/kubescape/pull/6479) | fix(diff): accept reports that kubescape decrypt has restored | 10 Dec 2026 |
+| [#6463](https://github.com/kubescape/kubescape/pull/6463) | fix(printer): keep standard alternative output extensions | 09 Dec 2026 |
+| [#6430](https://github.com/kubescape/kubescape/pull/6430) | fix(lsp): keep the namespace out of the workload code span in hover | 09 Dec 2026 |
+| [#6402](https://github.com/kubescape/kubescape/pull/6402) | fix(diff): write empty posture diff buckets as [] instead of null | 08 Dec 2026 |
+| [#6364](https://github.com/kubescape/kubescape/pull/6364) | fix(vap): reject an empty --namespace, --label or --resource-rule in create-policy-binding | 07 Dec 2026 |
+| [#6317](https://github.com/kubescape/kubescape/pull/6317) | fix(github-actions): reject symlinked parent directories in the step summary path | 07 Dec 2026 |
+| [#6321](https://github.com/kubescape/kubescape/pull/6321) | fix(printer): anchor a finding with no path at its own document in SARIF and GitLab SAST | 07 Dec 2026 |
+| [#6159](https://github.com/kubescape/kubescape/pull/6159) | fix(install): keep %VAR% entries in the user Path on Windows | 05 Dec 2026 |
+| [#5915](https://github.com/kubescape/kubescape/pull/5915) | fix(install): accept -v without the leading v | 30 Nov 2026 |
+
+</details>
 
 <details>
-<summary>In review (1)</summary>
+<summary><b>In review (1)</b></summary>
 
-- 🟢 [fix(watcher): stop the OperatorCommand watcher when its context is canceled](https://github.com/kubescape/operator/pull/640) <sub>#640</sub> <sub>kubescape/operator</sub>
+- [#640](https://github.com/kubescape/operator/pull/640) fix(watcher): stop the OperatorCommand watcher when its context is canceled · `kubescape/operator`
 
 </details>
 <!-- KUBESCAPE:END -->
 
-### 🌐 Other open-source work
+### 🌐 Across open source
 
 <!-- OTHER:START -->
-- [**sugarlabs/musicblocks**](https://github.com/sugarlabs/musicblocks/pulls?q=is%3Apr+author%3Anikhil-singh91) · 1 merged
-- [**WasmEdge/WasmEdge**](https://github.com/WasmEdge/WasmEdge/pulls?q=is%3Apr+author%3Anikhil-singh91) · 1 merged
-- [**meshery/meshery**](https://github.com/meshery/meshery/pulls?q=is%3Apr+author%3Anikhil-singh91) · 2 in review
-- [**opencost/opencost-ui**](https://github.com/opencost/opencost-ui/pulls?q=is%3Apr+author%3Anikhil-singh91) · 2 in review
-- [**ArduPilot/ardupilot**](https://github.com/ArduPilot/ardupilot/pulls?q=is%3Apr+author%3Anikhil-singh91) · 1 in review
-- [**gnolang/gno**](https://github.com/gnolang/gno/pulls?q=is%3Apr+author%3Anikhil-singh91) · 1 in review
-- [**karmada-io/karmada**](https://github.com/karmada-io/karmada/pulls?q=is%3Apr+author%3Anikhil-singh91) · 1 in review
-- [**PipedreamHQ/pipedream**](https://github.com/PipedreamHQ/pipedream/pulls?q=is%3Apr+author%3Anikhil-singh91) · 1 in review
+| | Project | Merged | In review |
+| :-: | :-- | :-: | :-: |
+| <img src="https://github.com/sugarlabs.png?size=40" width="20" alt="" /> | [**sugarlabs/musicblocks**](https://github.com/sugarlabs/musicblocks/pulls?q=is%3Apr+author%3Anikhil-singh91) | 1 | · |
+| <img src="https://github.com/WasmEdge.png?size=40" width="20" alt="" /> | [**WasmEdge/WasmEdge**](https://github.com/WasmEdge/WasmEdge/pulls?q=is%3Apr+author%3Anikhil-singh91) | 1 | · |
+| <img src="https://github.com/meshery.png?size=40" width="20" alt="" /> | [**meshery/meshery**](https://github.com/meshery/meshery/pulls?q=is%3Apr+author%3Anikhil-singh91) | · | 2 |
+| <img src="https://github.com/opencost.png?size=40" width="20" alt="" /> | [**opencost/opencost-ui**](https://github.com/opencost/opencost-ui/pulls?q=is%3Apr+author%3Anikhil-singh91) | · | 2 |
+| <img src="https://github.com/ArduPilot.png?size=40" width="20" alt="" /> | [**ArduPilot/ardupilot**](https://github.com/ArduPilot/ardupilot/pulls?q=is%3Apr+author%3Anikhil-singh91) | · | 1 |
+| <img src="https://github.com/gnolang.png?size=40" width="20" alt="" /> | [**gnolang/gno**](https://github.com/gnolang/gno/pulls?q=is%3Apr+author%3Anikhil-singh91) | · | 1 |
+| <img src="https://github.com/karmada-io.png?size=40" width="20" alt="" /> | [**karmada-io/karmada**](https://github.com/karmada-io/karmada/pulls?q=is%3Apr+author%3Anikhil-singh91) | · | 1 |
+| <img src="https://github.com/kubescape.png?size=40" width="20" alt="" /> | [**kubescape/operator**](https://github.com/kubescape/operator/pulls?q=is%3Apr+author%3Anikhil-singh91) | · | 1 |
+| <img src="https://github.com/PipedreamHQ.png?size=40" width="20" alt="" /> | [**PipedreamHQ/pipedream**](https://github.com/PipedreamHQ/pipedream/pulls?q=is%3Apr+author%3Anikhil-singh91) | · | 1 |
 <!-- OTHER:END -->
 
----
+### 🚀 Featured projects
 
-### 🚀 Projects
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <b><a href="https://github.com/nikhil-singh91/Anant_tark_Tarkyaan">🧠 Tarkyaan</a></b><br/>
+      <sub>AI learning companion that finds gaps in what a student already knows and checks understanding through Socratic dialogue.</sub><br/><br/>
+      <code>Python</code> <code>React</code> <code>LLM agents</code>
+    </td>
+    <td width="50%" valign="top">
+      <b>🎙️ NOVA</b> <sub>· private</sub><br/>
+      <sub>Personal AI assistant with multi-provider LLM routing, live web search and macOS automation.</sub><br/><br/>
+      <code>Python</code> <code>FastAPI</code> <code>RAG</code>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <b><a href="https://github.com/nikhil-singh91/TRACK_SWIFT">📦 CourierX</a></b><br/>
+      <sub>Parcel tracking platform with role-based access, zone-based pricing and a milestone audit trail.</sub><br/><br/>
+      <code>Node.js</code> <code>Express</code> <code>MongoDB</code>
+    </td>
+    <td width="50%" valign="top">
+      <b><a href="https://my-personal-portfolio-weld-pi.vercel.app">🌌 Portfolio</a></b><br/>
+      <sub>3D portfolio that shows my GitHub and competitive-programming stats live.</sub><br/><br/>
+      <code>Next.js</code> <code>Three.js</code> <code>GSAP</code>
+    </td>
+  </tr>
+</table>
 
-- **[Tarkyaan](https://github.com/nikhil-singh91/Anant_tark_Tarkyaan)**: AI learning companion that finds gaps in what a student already knows and checks understanding through Socratic dialogue. Python, React.
-- **NOVA** <sub>(private)</sub>: personal AI assistant with multi-provider LLM routing, live web search and macOS automation. Python.
-- **[CourierX](https://github.com/nikhil-singh91/TRACK_SWIFT)**: parcel tracking platform with role-based access, zone-based pricing and a milestone audit trail. Node.js, Express, MongoDB.
-- **[SkillTrack](https://github.com/nikhil-singh91/Skill_track_project)**: learning-progress dashboard with JWT auth and per-user goals. Node.js, MongoDB.
-- **[Portfolio](https://github.com/nikhil-singh91/my-personal-portfolio)**: 3D portfolio site that shows my GitHub and competitive-programming stats live. Next.js, Three.js.
+### 🛠️ Tech stack
 
-### 🛠️ Tech
-
-- **Languages:** Go · C++ · Python · JavaScript / TypeScript · Java
-- **Web:** React · Next.js · Node.js · Express · MongoDB · Tailwind
-- **Cloud native:** Kubernetes · GitHub Actions
-- **AI:** LLM agents · RAG · Pydantic
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=go,cpp,py,ts,js,java,react,nextjs,nodejs,express,mongodb,tailwind,kubernetes,githubactions,git,linux&perline=8" alt="Go, C++, Python, TypeScript, JavaScript, Java, React, Next.js, Node.js, Express, MongoDB, Tailwind, Kubernetes, GitHub Actions, Git, Linux" />
+</p>
 
 ### 📈 Activity
 
@@ -78,6 +122,16 @@ B.Tech AI &amp; ML student and open-source contributor. I spend most of my time 
   <img src="./assets/activity-light.svg" alt="Contribution heatmap for the last 12 months" width="100%" />
 </picture>
 
+<p align="center">
+<!-- ACTIVITY:START -->
+<sub>**188** contributions in the last year · **39** active days · longest streak **10** days · current streak **0** days</sub>
+<!-- ACTIVITY:END -->
+</p>
+
+---
+
+<p align="center">
 <!-- UPDATED:START -->
-<sub>Numbers and PR lists update automatically from the GitHub API · last sync 21 Dec 2026, 05:47 UTC</sub>
+<sub>Every number, card and PR list on this page is generated from the GitHub API by a scheduled workflow · last sync 21 Dec 2026, 13:22 UTC</sub>
 <!-- UPDATED:END -->
+</p>

@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Regenerates the live parts of the profile README from the GitHub API.
 
-Writes:
-  README.md                      the blocks between <!-- NAME:START --> / <!-- NAME:END --> markers
-                                 (STATS, KUBESCAPE, OTHER, UPDATED): plain markdown, so it
-                                 follows GitHub's light / dark theme
-  assets/activity-{light,dark}.svg  contribution heatmap
-  data/stats.json                the same data, machine-readable (the portfolio reads it)
+Writes (each card in a light and a dark version, to match GitHub's theme):
+  assets/header-*.svg     name banner
+  assets/stats-*.svg      merged / in review / orgs / contributions
+  assets/kubescape-*.svg  Kubescape spotlight: merged count, weekly merges, areas worked on
+  assets/activity-*.svg   contribution heatmap
+  data/stats.json         the same data, machine-readable (the portfolio reads it)
+  README.md               the KUBESCAPE / OTHER / ACTIVITY / UPDATED marker blocks
 
 Standard library only. Needs GITHUB_TOKEN (the Actions token is enough: public data only).
 """
@@ -19,7 +20,7 @@ import sys
 import urllib.parse
 import urllib.request
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 USER = os.environ.get("GH_USER", "nikhil-singh91")
@@ -115,24 +116,206 @@ def contribution_calendar() -> dict | None:
     }
 
 
+# ── Themes ────────────────────────────────────────────────────────────
+# Matches GitHub's own light / dark palettes so the cards sit naturally on the profile.
+
+PALETTE = {
+    "light": {
+        "bg": "#FFFFFF", "panel": "#F6F8FA", "line": "#D0D7DE", "text": "#1F2328", "muted": "#656D76",
+        "indigo": "#4F46E5", "sky": "#0969DA", "green": "#1A7F37", "violet": "#8250DF",
+        "heat": ["#EBEDF0", "#C7D2FE", "#A5B4FC", "#818CF8", "#4F46E5"],
+    },
+    "dark": {
+        "bg": "#0D1117", "panel": "#161B22", "line": "#30363D", "text": "#E6EDF3", "muted": "#8B949E",
+        "indigo": "#818CF8", "sky": "#58A6FF", "green": "#3FB950", "violet": "#A371F7",
+        "heat": ["#161B22", "#1E3A8A", "#3B5BDB", "#818CF8", "#C4B5FD"],
+    },
+}
+SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
+MONO = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace"
+
+
+def esc(s: str) -> str:
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def svg_open(w: int, h: int, label: str, c: dict) -> list[str]:
+    return [
+        f'<svg width="100%" viewBox="0 0 {w} {h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(label)}">',
+        "<defs>"
+        f'<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c["indigo"]}"/><stop offset="1" stop-color="{c["sky"]}"/></linearGradient>'
+        f'<clipPath id="card"><rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="12"/></clipPath>'
+        "</defs>",
+        f'<rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="12" fill="{c["bg"]}" stroke="{c["line"]}"/>',
+    ]
+
+
+def live_dot(x: float, y: float, text: str, c: dict, anchor: str = "end") -> str:
+    tx = x - 14 if anchor == "end" else x + 14
+    return (
+        f'<circle cx="{x}" cy="{y-4}" r="4" fill="{c["green"]}">'
+        '<animate attributeName="opacity" values="1;0.35;1" dur="2s" repeatCount="indefinite"/></circle>'
+        f'<text x="{tx}" y="{y}" text-anchor="{anchor}" font-family="{MONO}" font-size="11" fill="{c["muted"]}">{esc(text)}</text>'
+    )
+
+
+# ── Header ────────────────────────────────────────────────────────────
+
+
+def header_svg(c: dict) -> str:
+    W, H = 1000, 230
+    out = svg_open(W, H, "Nikhil Singh, open-source contributor to Kubescape", c)
+    out.append(f'<rect x="0" y="0" width="{W}" height="4" fill="url(#g)" clip-path="url(#card)"/>')
+    out.append(f'<text x="48" y="66" font-family="{MONO}" font-size="13" fill="{c["sky"]}">~/nikhil-singh91 $ whoami</text>')
+    out.append(f'<text x="46" y="122" font-family="{SANS}" font-size="50" font-weight="700" fill="{c["text"]}">Nikhil Singh</text>')
+    out.append(
+        f'<text x="48" y="156" font-family="{SANS}" font-size="18" fill="{c["muted"]}">'
+        f'Open-source contributor · <tspan fill="{c["indigo"]}" font-weight="600">Kubescape (CNCF)</tspan> · B.Tech AI &amp; ML</text>'
+    )
+    x = 48
+    for chip in ("Go", "Kubernetes", "C++", "Python", "AI agents"):
+        w = 18 + 8.2 * len(chip)
+        out.append(
+            f'<rect x="{x}" y="176" width="{w:.0f}" height="26" rx="13" fill="{c["panel"]}" stroke="{c["line"]}"/>'
+            f'<text x="{x + w/2:.0f}" y="193" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{c["text"]}">{chip}</text>'
+        )
+        x += w + 8
+    # Hexagon cluster (Kubernetes-style nodes) with a slow pulse travelling through it.
+    import math
+
+    def hexagon(cx: float, cy: float, r: float) -> str:
+        pts = " ".join(f"{cx + r*math.cos(math.radians(60*i - 30)):.1f},{cy + r*math.sin(math.radians(60*i - 30)):.1f}" for i in range(6))
+        return pts
+
+    cx0, cy0, r = 800, 118, 34
+    dx, dy = r * math.sqrt(3), r * 1.5
+    cells = [(0, 0), (1, 0), (-1, 0), (0.5, -1), (-0.5, -1), (0.5, 1), (-0.5, 1)]
+    for i, (q, row) in enumerate(cells):
+        cx, cy = cx0 + q * dx, cy0 + row * dy
+        fill = "url(#g)" if i == 0 else c["panel"]
+        out.append(
+            f'<polygon points="{hexagon(cx, cy, r - 3)}" fill="{fill}" stroke="{c["line"]}" stroke-width="1.5" opacity="{1 if i == 0 else 0.9}">'
+            + (f'<animate attributeName="stroke" values="{c["line"]};{c["indigo"]};{c["line"]}" dur="3.5s" begin="{i*0.5:.1f}s" repeatCount="indefinite"/>' if i else "")
+            + "</polygon>"
+        )
+    out.append(f'<text x="{cx0}" y="{cy0 + 6}" text-anchor="middle" font-family="{MONO}" font-size="16" font-weight="700" fill="#FFFFFF">k8s</text>')
+    out.append("</svg>")
+    return "\n".join(out)
+
+
+# ── Stats ─────────────────────────────────────────────────────────────
+
+
+def stats_svg(s: dict, c: dict) -> str:
+    W, H = 1000, 150
+    out = svg_open(W, H, f'{s["merged"]} PRs merged, {s["open"]} in review, {s["projects"]} projects', c)
+    out.append(f'<text x="28" y="36" font-family="{MONO}" font-size="12" fill="{c["muted"]}" letter-spacing="1.5">OPEN-SOURCE IMPACT</text>')
+    out.append(live_dot(W - 28, 36, f'live · {s["updated_date"]}', c))
+    tiles = [
+        (s["merged"], "PRs merged", c["violet"]),
+        (s["open"], "in review", c["green"]),
+        (s["projects"], "orgs contributed to", c["sky"]),
+        (s["contributions"] if s["contributions"] is not None else "—", "contributions this year", c["indigo"]),
+    ]
+    tw = (W - 56 - 3 * 14) / 4
+    for i, (value, label, color) in enumerate(tiles):
+        x = 28 + i * (tw + 14)
+        out.append(
+            f'<rect x="{x:.0f}" y="54" width="{tw:.0f}" height="74" rx="10" fill="{c["panel"]}" stroke="{c["line"]}"/>'
+            f'<rect x="{x:.0f}" y="54" width="4" height="74" rx="2" fill="{color}"/>'
+            f'<text x="{x + 22:.0f}" y="96" font-family="{SANS}" font-size="32" font-weight="700" fill="{c["text"]}">{value}</text>'
+            f'<text x="{x + 22:.0f}" y="116" font-family="{SANS}" font-size="13" fill="{c["muted"]}">{label}</text>'
+        )
+    out.append("</svg>")
+    return "\n".join(out)
+
+
+# ── Kubescape spotlight ───────────────────────────────────────────────
+
+SCOPE_RE = re.compile(r"^\w+\(([^)]+)\)")
+
+
+def kubescape_svg(prs: list[dict], s: dict, c: dict) -> str:
+    ks = [p for p in prs if p["repo"].split("/")[0].lower() == "kubescape"]
+    merged = sorted([p for p in ks if p["state"] == "merged"], key=lambda p: p["merged_at"])
+    active = [p for p in ks if p["state"] in ("open", "draft")]
+    W, H = 1000, 270
+    out = svg_open(W, H, f"Kubescape: {len(merged)} merged pull requests", c)
+    out.append(f'<rect x="0" y="0" width="5" height="{H}" fill="url(#g)" clip-path="url(#card)"/>')
+    out.append(f'<text x="36" y="44" font-family="{MONO}" font-size="12" fill="{c["sky"]}" letter-spacing="1.5">PRIMARY LFX ORGANIZATION</text>')
+    out.append(f'<text x="34" y="82" font-family="{SANS}" font-size="30" font-weight="700" fill="{c["text"]}">Kubescape</text>')
+    out.append(f'<text x="36" y="106" font-family="{SANS}" font-size="14" fill="{c["muted"]}">CNCF Kubernetes security platform · Go</text>')
+    out.append(f'<text x="34" y="178" font-family="{SANS}" font-size="64" font-weight="800" fill="url(#g)">{len(merged)}</text>')
+    out.append(f'<text x="36" y="204" font-family="{SANS}" font-size="15" fill="{c["text"]}">pull requests merged</text>')
+    out.append(f'<text x="36" y="226" font-family="{SANS}" font-size="13" fill="{c["muted"]}">{len(active)} in review right now</text>')
+    out.append(live_dot(W - 28, 44, f'live · {s["updated_date"]}', c))
+
+    # Weekly merge timeline.
+    gx, gy, gw, gh = 330, 70, 640, 110
+    out.append(f'<text x="{gx}" y="{gy - 8}" font-family="{MONO}" font-size="11" fill="{c["muted"]}">merges per week</text>')
+    if merged:
+        def week(iso: str) -> datetime:
+            d = datetime.fromisoformat(iso.replace("Z", "+00:00"))
+            return (d - timedelta(days=d.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
+
+        start = week(merged[0]["merged_at"]) - timedelta(weeks=1)
+        end = week(datetime.now(timezone.utc).isoformat())
+        n = max(1, (end - start).days // 7 + 1)
+        counts = [0] * n
+        for p in merged:
+            counts[min(n - 1, (week(p["merged_at"]) - start).days // 7)] += 1
+        peak = max(counts) or 1
+        bw = gw / n
+        out.append(f'<line x1="{gx}" y1="{gy + gh}" x2="{gx + gw}" y2="{gy + gh}" stroke="{c["line"]}"/>')
+        for i, k in enumerate(counts):
+            h = 0 if k == 0 else max(6, gh * k / peak)
+            x = gx + i * bw + bw * 0.18
+            if h:
+                out.append(
+                    f'<rect x="{x:.1f}" y="{gy + gh - h:.1f}" width="{bw*0.64:.1f}" height="{h:.1f}" rx="4" fill="url(#g)">'
+                    f'<animate attributeName="height" from="0" to="{h:.1f}" dur="0.9s" begin="{i*0.08:.2f}s" fill="freeze"/>'
+                    f'<animate attributeName="y" from="{gy + gh}" to="{gy + gh - h:.1f}" dur="0.9s" begin="{i*0.08:.2f}s" fill="freeze"/></rect>'
+                    f'<text x="{x + bw*0.32:.1f}" y="{gy + gh - h - 6:.1f}" text-anchor="middle" font-family="{MONO}" font-size="11" fill="{c["muted"]}">{k}</text>'
+                )
+            else:
+                out.append(f'<rect x="{x:.1f}" y="{gy + gh - 2}" width="{bw*0.64:.1f}" height="2" rx="1" fill="{c["line"]}"/>')
+        out.append(f'<text x="{gx}" y="{gy + gh + 18}" font-family="{MONO}" font-size="11" fill="{c["muted"]}">{start.strftime("%d %b")}</text>')
+        out.append(f'<text x="{gx + gw}" y="{gy + gh + 18}" text-anchor="end" font-family="{MONO}" font-size="11" fill="{c["muted"]}">this week</text>')
+
+    # Areas worked on, from the conventional-commit scope of each merged title.
+    scopes: dict[str, int] = defaultdict(int)
+    for p in merged:
+        m = SCOPE_RE.match(p["title"])
+        if m:
+            scopes[m.group(1)] += 1
+    x = gx
+    for name, k in sorted(scopes.items(), key=lambda t: (-t[1], t[0]))[:7]:
+        label = f"{name} ×{k}" if k > 1 else name
+        w = 16 + 7.4 * len(label)
+        if x + w > gx + gw:
+            break
+        out.append(
+            f'<rect x="{x:.0f}" y="{H - 48}" width="{w:.0f}" height="24" rx="12" fill="{c["panel"]}" stroke="{c["line"]}"/>'
+            f'<text x="{x + w/2:.0f}" y="{H - 32}" text-anchor="middle" font-family="{MONO}" font-size="11" fill="{c["text"]}">{esc(label)}</text>'
+        )
+        x += w + 6
+    out.append("</svg>")
+    return "\n".join(out)
+
+
 # ── Heatmap ───────────────────────────────────────────────────────────
 
-THEMES = {
-    "light": ["#EBEDF0", "#C7D2FE", "#A5B4FC", "#818CF8", "#4F46E5"],
-    "dark": ["#161B22", "#1E3A8A", "#3B5BDB", "#818CF8", "#C4B5FD"],
-}
 
-
-def heatmap_svg(weeks: list[list[int]], theme: str) -> str:
+def heatmap_svg(weeks: list[list[int]], c: dict) -> str:
     cell, gap = 11, 3
     weeks = weeks[-53:]
     W, H = len(weeks) * (cell + gap), 7 * (cell + gap)
-    peak = max([c for w in weeks for c in w] or [1]) or 1
-    shades = THEMES[theme]
+    peak = max([v for w in weeks for v in w] or [1]) or 1
+    shades = c["heat"]
     out = [f'<svg width="100%" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Contribution heatmap">']
     for wi, week in enumerate(weeks):
-        for di, c in enumerate(week):
-            fill = shades[0] if c == 0 else shades[min(4, 1 + int(3 * c / peak))]
+        for di, v in enumerate(week):
+            fill = shades[0] if v == 0 else shades[min(4, 1 + int(3 * v / peak))]
             out.append(f'<rect x="{wi*(cell+gap)}" y="{di*(cell+gap)}" width="{cell}" height="{cell}" rx="2" fill="{fill}"/>')
     out.append("</svg>")
     return "\n".join(out)
@@ -146,34 +329,23 @@ def md(s: str) -> str:
 
 
 def day(iso: str) -> str:
-    return datetime.fromisoformat(iso.replace("Z", "+00:00")).strftime("%b %Y")
-
-
-def stats_block(s: dict) -> str:
-    cells = [
-        (s["merged"], "PRs merged"),
-        (s["open"], "PRs in review"),
-        (s["projects"], "projects"),
-    ]
-    if s["contributions"] is not None:
-        cells.append((s["contributions"], "contributions this year"))
-    head = " | ".join(f"**{v}**" for v, _ in cells)
-    sub = " | ".join(label for _, label in cells)
-    return f"| {head} |\n|{':-:|' * len(cells)}\n| {sub} |"
+    return datetime.fromisoformat(iso.replace("Z", "+00:00")).strftime("%d %b %Y")
 
 
 def kubescape_block(prs: list[dict]) -> str:
     ks = [p for p in prs if p["repo"].split("/")[0].lower() == "kubescape"]
     merged = sorted([p for p in ks if p["state"] == "merged"], key=lambda p: p["merged_at"], reverse=True)
     active = sorted([p for p in ks if p["state"] in ("open", "draft")], key=lambda p: p["created_at"], reverse=True)
-    lines = [f"**{len(merged)} merged** · **{len(active)} in review**", ""]
+    lines = ["<details>", f"<summary><b>All {len(merged)} merged Kubescape PRs</b></summary>", ""]
+    lines += ["| PR | What it fixes | Merged |", "| :-- | :-- | :-: |"]
     for p in merged:
-        lines.append(f"- ✅ [{md(p['title'])}]({p['url']}) <sub>#{p['number']} · {day(p['merged_at'])}</sub>")
+        lines.append(f"| [#{p['number']}]({p['url']}) | {md(p['title'])} | {day(p['merged_at'])} |")
+    lines += ["", "</details>"]
     if active:
-        lines += ["", "<details>", f"<summary>In review ({len(active)})</summary>", ""]
+        lines += ["", "<details>", f"<summary><b>In review ({len(active)})</b></summary>", ""]
         for p in active:
-            repo = "" if p["repo"] == "kubescape/kubescape" else f" <sub>{p['repo']}</sub>"
-            lines.append(f"- 🟢 [{md(p['title'])}]({p['url']}) <sub>#{p['number']}</sub>{repo}")
+            where = "" if p["repo"] == "kubescape/kubescape" else f" · `{p['repo']}`"
+            lines.append(f"- [#{p['number']}]({p['url']}) {md(p['title'])}{where}")
         lines += ["", "</details>"]
     return "\n".join(lines)
 
@@ -181,25 +353,39 @@ def kubescape_block(prs: list[dict]) -> str:
 def other_block(prs: list[dict]) -> str:
     per: dict[str, list[int]] = defaultdict(lambda: [0, 0])
     for p in prs:
-        if p["repo"].split("/")[0].lower() == "kubescape":
+        if p["repo"] == "kubescape/kubescape":
             continue
         if p["state"] == "merged":
             per[p["repo"]][0] += 1
         elif p["state"] in ("open", "draft"):
             per[p["repo"]][1] += 1
     rows = sorted(((r, m, o) for r, (m, o) in per.items() if m or o), key=lambda t: (-t[1], -t[2], t[0].lower()))
-    out = []
+    lines = ["| | Project | Merged | In review |", "| :-: | :-- | :-: | :-: |"]
     for repo, m, o in rows:
-        parts = ([f"{m} merged"] if m else []) + ([f"{o} in review"] if o else [])
+        owner = repo.split("/")[0]
         link = f"https://github.com/{repo}/pulls?q=is%3Apr+author%3A{USER}"
-        out.append(f"- [**{repo}**]({link}) · {' · '.join(parts)}")
-    return "\n".join(out)
+        lines.append(
+            f'| <img src="https://github.com/{owner}.png?size=40" width="20" alt="" /> '
+            f"| [**{repo}**]({link}) | {m or '·'} | {o or '·'} |"
+        )
+    return "\n".join(lines)
+
+
+def activity_block(stats: dict) -> str:
+    st = stats.get("streak")
+    if not st:
+        return ""
+    return (
+        f"<sub>**{stats['contributions']}** contributions in the last year · **{st['active_days']}** active days · "
+        f"longest streak **{st['longest_streak']}** days · current streak **{st['current_streak']}** days</sub>"
+    )
 
 
 def replace_block(text: str, name: str, block: str) -> str:
     pattern = re.compile(rf"(<!-- {name}:START -->)(.*?)(<!-- {name}:END -->)", re.S)
     if not pattern.search(text):
-        raise SystemExit(f"README.md has no {name} markers")
+        print(f"README.md has no {name} markers; skipped", file=sys.stderr)
+        return text
     return pattern.sub(lambda m: f"{m.group(1)}\n{block}\n{m.group(3)}", text)
 
 
@@ -221,6 +407,7 @@ def main() -> None:
         "user": USER,
         "updated_at": now.isoformat(timespec="seconds"),
         "updated_human": now.strftime("%d %b %Y, %H:%M UTC"),
+        "updated_date": now.strftime("%d %b %Y"),
         "merged": sum(1 for p in prs if p["state"] == "merged"),
         "open": sum(1 for p in prs if p["state"] in ("open", "draft")),
         "closed_unmerged": sum(1 for p in prs if p["state"] == "closed"),
@@ -233,17 +420,20 @@ def main() -> None:
 
     (ROOT / "assets").mkdir(exist_ok=True)
     (ROOT / "data").mkdir(exist_ok=True)
-    if cal:
-        for theme in THEMES:
-            (ROOT / f"assets/activity-{theme}.svg").write_text(heatmap_svg(cal["weeks"], theme))
-    (ROOT / "data/stats.json").write_text(json.dumps(stats, indent=2) + "\n")
+    for theme, c in PALETTE.items():
+        (ROOT / f"assets/header-{theme}.svg").write_text(header_svg(c))
+        (ROOT / f"assets/stats-{theme}.svg").write_text(stats_svg(stats, c))
+        (ROOT / f"assets/kubescape-{theme}.svg").write_text(kubescape_svg(prs, stats, c))
+        if cal:
+            (ROOT / f"assets/activity-{theme}.svg").write_text(heatmap_svg(cal["weeks"], c))
+    (ROOT / "data/stats.json").write_text(json.dumps({k: v for k, v in stats.items() if k != "updated_date"}, indent=2) + "\n")
 
     readme = ROOT / "README.md"
     text = readme.read_text()
-    text = replace_block(text, "STATS", stats_block(stats))
     text = replace_block(text, "KUBESCAPE", kubescape_block(prs))
     text = replace_block(text, "OTHER", other_block(prs))
-    text = replace_block(text, "UPDATED", f"<sub>Numbers and PR lists update automatically from the GitHub API · last sync {stats['updated_human']}</sub>")
+    text = replace_block(text, "ACTIVITY", activity_block(stats))
+    text = replace_block(text, "UPDATED", f"<sub>Every number, card and PR list on this page is generated from the GitHub API by a scheduled workflow · last sync {stats['updated_human']}</sub>")
     readme.write_text(text)
     print(f"merged={stats['merged']} open={stats['open']} projects={stats['projects']} contributions={stats['contributions']}")
 
