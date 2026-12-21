@@ -417,8 +417,8 @@ def activity_block(stats: dict) -> str:
     if not st:
         return ""
     return (
-        f"<sub>**{stats['contributions']}** contributions in the last year · **{st['active_days']}** active days · "
-        f"longest streak **{st['longest_streak']}** days · current streak **{st['current_streak']}** days</sub>"
+        f"<sub><b>{stats['contributions']}</b> contributions in the last year · <b>{st['active_days']}</b> active days · "
+        f"longest streak <b>{st['longest_streak']}</b> days · current streak <b>{st['current_streak']}</b> days</sub>"
     )
 
 
