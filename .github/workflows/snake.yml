@@ -1,0 +1,32 @@
+name: Contribution snake
+
+on:
+  schedule:
+    - cron: "0 */12 * * *" # twice a day
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/snake.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-light.svg?color_snake=#4F46E5&color_dots=#EBEDF0,#C7D2FE,#A5B4FC,#818CF8,#4F46E5
+            dist/snake-dark.svg?palette=github-dark&color_snake=#58A6FF&color_dots=#161B22,#1E3A8A,#3B5BDB,#818CF8,#C4B5FD
+
+      - uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+          commit_message: "chore: update contribution snake"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

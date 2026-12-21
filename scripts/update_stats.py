@@ -5,7 +5,8 @@ Writes (each card in a light and a dark version, to match GitHub's theme):
   assets/header-*.svg     name banner
   assets/stats-*.svg      merged / in review / orgs / contributions
   assets/kubescape-*.svg  Kubescape spotlight: merged count, weekly merges, areas worked on
-  assets/activity-*.svg   contribution heatmap
+  assets/latest-*.svg     three most recently merged PRs
+  assets/activity-*.svg   contribution heatmap (the README shows the snake from snake.yml instead)
   data/stats.json         the same data, machine-readable (the portfolio reads it)
   README.md               the KUBESCAPE / OTHER / ACTIVITY / UPDATED marker blocks
 
@@ -303,6 +304,46 @@ def kubescape_svg(prs: list[dict], s: dict, c: dict) -> str:
     return "\n".join(out)
 
 
+# ── Recently merged ───────────────────────────────────────────────────
+
+
+def ago(iso: str, now: datetime) -> str:
+    d = (now - datetime.fromisoformat(iso.replace("Z", "+00:00"))).days
+    if d <= 0:
+        return "today"
+    if d == 1:
+        return "yesterday"
+    if d < 30:
+        return f"{d} days ago"
+    return datetime.fromisoformat(iso.replace("Z", "+00:00")).strftime("%d %b %Y")
+
+
+def latest_svg(prs: list[dict], s: dict, c: dict, now: datetime) -> str:
+    merged = sorted([p for p in prs if p["state"] == "merged"], key=lambda p: p["merged_at"], reverse=True)[:3]
+    W, row = 1000, 46
+    H = 62 + row * max(1, len(merged)) + 12
+    out = svg_open(W, H, "Recently merged pull requests", c)
+    out.append(f'<text x="28" y="36" font-family="{MONO}" font-size="12" fill="{c["muted"]}" letter-spacing="1.5">RECENTLY MERGED</text>')
+    out.append(live_dot(W - 28, 36, f'live · {s["updated_date"]}', c))
+    for i, p in enumerate(merged):
+        y = 58 + i * row
+        title = p["title"] if len(p["title"]) <= 78 else p["title"][:75] + "…"
+        out.append(
+            "<g>"
+            f'<rect x="28" y="{y}" width="{W-56}" height="{row-8}" rx="8" fill="{c["panel"]}" stroke="{c["line"]}"/>'
+            # merged icon: two nodes joined
+            f'<circle cx="50" cy="{y+12}" r="4" fill="none" stroke="{c["violet"]}" stroke-width="2"/>'
+            f'<circle cx="50" cy="{y+27}" r="4" fill="none" stroke="{c["violet"]}" stroke-width="2"/>'
+            f'<path d="M50 {y+16} V{y+23} M54 {y+12} Q64 {y+12} 64 {y+22}" stroke="{c["violet"]}" stroke-width="2" fill="none"/>'
+            f'<text x="80" y="{y+24}" font-family="{MONO}" font-size="12" fill="{c["sky"]}">{esc(p["repo"])} #{p["number"]}</text>'
+            f'<text x="{80 + 7.3 * (len(p["repo"]) + len(str(p["number"])) + 3):.0f}" y="{y+24}" font-family="{SANS}" font-size="14" fill="{c["text"]}">{esc(title)}</text>'
+            f'<text x="{W-44}" y="{y+24}" text-anchor="end" font-family="{MONO}" font-size="11" fill="{c["muted"]}">{ago(p["merged_at"], now)}</text>'
+            "</g>"
+        )
+    out.append("</svg>")
+    return "\n".join(out)
+
+
 # ── Heatmap ───────────────────────────────────────────────────────────
 
 
@@ -424,6 +465,7 @@ def main() -> None:
         (ROOT / f"assets/header-{theme}.svg").write_text(header_svg(c))
         (ROOT / f"assets/stats-{theme}.svg").write_text(stats_svg(stats, c))
         (ROOT / f"assets/kubescape-{theme}.svg").write_text(kubescape_svg(prs, stats, c))
+        (ROOT / f"assets/latest-{theme}.svg").write_text(latest_svg(prs, stats, c, now))
         if cal:
             (ROOT / f"assets/activity-{theme}.svg").write_text(heatmap_svg(cal["weeks"], c))
     (ROOT / "data/stats.json").write_text(json.dumps({k: v for k, v in stats.items() if k != "updated_date"}, indent=2) + "\n")

@@ -25,6 +25,11 @@ I'm a B.Tech AI &amp; ML student who learns by shipping fixes into production op
   <img src="./assets/stats-light.svg" alt="Open-source impact: PRs merged, in review, organizations and contributions" width="100%" />
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/latest-dark.svg" />
+  <img src="./assets/latest-light.svg" alt="My most recently merged pull requests" width="100%" />
+</picture>
+
 ### 🛡️ Kubescape spotlight
 
 <picture>
@@ -118,13 +123,13 @@ I'm a B.Tech AI &amp; ML student who learns by shipping fixes into production op
 ### 📈 Activity
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg" />
-  <img src="./assets/activity-light.svg" alt="Contribution heatmap for the last 12 months" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nikhil-singh91/nikhil-singh91/output/snake-dark.svg" />
+  <img src="https://raw.githubusercontent.com/nikhil-singh91/nikhil-singh91/output/snake-light.svg" alt="A snake eating my contribution graph" width="100%" />
 </picture>
 
 <p align="center">
 <!-- ACTIVITY:START -->
-<sub>**189** contributions in the last year · **42** active days · longest streak **10** days · current streak **1** days</sub>
+<sub>**189** contributions in the last year · **40** active days · longest streak **10** days · current streak **1** days</sub>
 <!-- ACTIVITY:END -->
 </p>
 
@@ -132,6 +137,6 @@ I'm a B.Tech AI &amp; ML student who learns by shipping fixes into production op
 
 <p align="center">
 <!-- UPDATED:START -->
-<sub>Every number, card and PR list on this page is generated from the GitHub API by a scheduled workflow · last sync 21 Dec 2026, 13:22 UTC</sub>
+<sub>Every number, card and PR list on this page is generated from the GitHub API by a scheduled workflow · last sync 21 Dec 2026, 13:33 UTC</sub>
 <!-- UPDATED:END -->
 </p>
