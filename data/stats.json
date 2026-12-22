@@ -1,22 +1,22 @@
 {
   "user": "nikhil-singh91",
-  "updated_at": "2026-12-22T02:11:20+00:00",
-  "updated_human": "22 Dec 2026, 02:11 UTC",
+  "updated_at": "2026-12-22T11:41:52+00:00",
+  "updated_human": "22 Dec 2026, 11:41 UTC",
   "merged": 15,
-  "open": 9,
+  "open": 11,
   "closed_unmerged": 7,
   "projects": 9,
-  "contributions": 193,
+  "contributions": 197,
   "streak": {
-    "current_streak": 1,
+    "current_streak": 2,
     "longest_streak": 10,
-    "active_days": 42
+    "active_days": 43
   },
   "per_repo": [
     {
       "repo": "kubescape/kubescape",
       "merged": 13,
-      "open": 0
+      "open": 2
     },
     {
       "repo": "sugarlabs/musicblocks",
@@ -65,6 +65,24 @@
     }
   ],
   "prs": [
+    {
+      "repo": "kubescape/kubescape",
+      "number": 7195,
+      "title": "fix(predict): skip every saved JSON report in a scanned directory",
+      "state": "open",
+      "url": "https://github.com/kubescape/kubescape/pull/7195",
+      "created_at": "2026-12-22T08:29:44Z",
+      "merged_at": null
+    },
+    {
+      "repo": "kubescape/kubescape",
+      "number": 7194,
+      "title": "fix(attest): sign a report saved with a byte order mark or as UTF-16",
+      "state": "open",
+      "url": "https://github.com/kubescape/kubescape/pull/7194",
+      "created_at": "2026-12-22T08:29:02Z",
+      "merged_at": null
+    },
     {
       "repo": "kubescape/kubescape",
       "number": 6667,

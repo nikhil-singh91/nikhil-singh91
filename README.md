@@ -62,8 +62,10 @@ I'm a B.Tech AI &amp; ML student who learns by shipping fixes into production op
 </details>
 
 <details>
-<summary><b>In review (1)</b></summary>
+<summary><b>In review (3)</b></summary>
 
+- [#7195](https://github.com/kubescape/kubescape/pull/7195) fix(predict): skip every saved JSON report in a scanned directory
+- [#7194](https://github.com/kubescape/kubescape/pull/7194) fix(attest): sign a report saved with a byte order mark or as UTF-16
 - [#640](https://github.com/kubescape/operator/pull/640) fix(watcher): stop the OperatorCommand watcher when its context is canceled · `kubescape/operator`
 
 </details>
@@ -129,7 +131,7 @@ I'm a B.Tech AI &amp; ML student who learns by shipping fixes into production op
 
 <p align="center">
 <!-- ACTIVITY:START -->
-<sub><b>193</b> contributions in the last year · <b>42</b> active days · longest streak <b>10</b> days · current streak <b>1</b> day</sub>
+<sub><b>197</b> contributions in the last year · <b>43</b> active days · longest streak <b>10</b> days · current streak <b>2</b> days</sub>
 <!-- ACTIVITY:END -->
 </p>
 
@@ -137,6 +139,6 @@ I'm a B.Tech AI &amp; ML student who learns by shipping fixes into production op
 
 <p align="center">
 <!-- UPDATED:START -->
-<sub>Every number, card and PR list on this page is generated from the GitHub API by a scheduled workflow · last sync 22 Dec 2026, 02:11 UTC</sub>
+<sub>Every number, card and PR list on this page is generated from the GitHub API by a scheduled workflow · last sync 22 Dec 2026, 11:41 UTC</sub>
 <!-- UPDATED:END -->
 </p>
