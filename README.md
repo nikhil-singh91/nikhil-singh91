@@ -41,10 +41,12 @@ I'm a B.Tech AI &amp; ML student who learns by shipping fixes into production op
 
 <!-- KUBESCAPE:START -->
 <details>
-<summary><b>All 13 merged Kubescape PRs</b></summary>
+<summary><b>All 15 merged Kubescape PRs</b></summary>
 
 | PR | What it fixes | Merged |
 | :-- | :-- | :-: |
+| [#7195](https://github.com/kubescape/kubescape/pull/7195) | fix(predict): skip every saved JSON report in a scanned directory | 23 Dec 2026 |
+| [#7194](https://github.com/kubescape/kubescape/pull/7194) | fix(attest): sign a report saved with a byte order mark or as UTF-16 | 23 Dec 2026 |
 | [#6667](https://github.com/kubescape/kubescape/pull/6667) | fix(fix): keep the end of a JSON manifest as written when a fix adds a field | 14 Dec 2026 |
 | [#6665](https://github.com/kubescape/kubescape/pull/6665) | fix(fix): fix a JSON manifest saved with a UTF-8 byte order mark | 14 Dec 2026 |
 | [#6596](https://github.com/kubescape/kubescape/pull/6596) | fix(fix): keep a JSON manifest's numbers as written when a fix adds a field | 11 Dec 2026 |
@@ -62,10 +64,8 @@ I'm a B.Tech AI &amp; ML student who learns by shipping fixes into production op
 </details>
 
 <details>
-<summary><b>In review (3)</b></summary>
+<summary><b>In review (1)</b></summary>
 
-- [#7195](https://github.com/kubescape/kubescape/pull/7195) fix(predict): skip every saved JSON report in a scanned directory
-- [#7194](https://github.com/kubescape/kubescape/pull/7194) fix(attest): sign a report saved with a byte order mark or as UTF-16
 - [#640](https://github.com/kubescape/operator/pull/640) fix(watcher): stop the OperatorCommand watcher when its context is canceled · `kubescape/operator`
 
 </details>
@@ -131,7 +131,7 @@ I'm a B.Tech AI &amp; ML student who learns by shipping fixes into production op
 
 <p align="center">
 <!-- ACTIVITY:START -->
-<sub><b>197</b> contributions in the last year · <b>43</b> active days · longest streak <b>10</b> days · current streak <b>2</b> days</sub>
+<sub><b>199</b> contributions in the last year · <b>44</b> active days · longest streak <b>10</b> days · current streak <b>3</b> days</sub>
 <!-- ACTIVITY:END -->
 </p>
 
@@ -139,6 +139,6 @@ I'm a B.Tech AI &amp; ML student who learns by shipping fixes into production op
 
 <p align="center">
 <!-- UPDATED:START -->
-<sub>Every number, card and PR list on this page is generated from the GitHub API by a scheduled workflow · last sync 23 Dec 2026, 00:31 UTC</sub>
+<sub>Every number, card and PR list on this page is generated from the GitHub API by a scheduled workflow · last sync 23 Dec 2026, 11:33 UTC</sub>
 <!-- UPDATED:END -->
 </p>
