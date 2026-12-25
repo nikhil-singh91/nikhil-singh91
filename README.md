@@ -131,7 +131,7 @@ I'm a B.Tech AI &amp; ML student who learns by shipping fixes into production op
 
 <p align="center">
 <!-- ACTIVITY:START -->
-<sub><b>199</b> contributions in the last year · <b>44</b> active days · longest streak <b>10</b> days · current streak <b>3</b> days</sub>
+<sub><b>199</b> contributions in the last year · <b>44</b> active days · longest streak <b>10</b> days · current streak <b>0</b> days</sub>
 <!-- ACTIVITY:END -->
 </p>
 
@@ -139,6 +139,6 @@ I'm a B.Tech AI &amp; ML student who learns by shipping fixes into production op
 
 <p align="center">
 <!-- UPDATED:START -->
-<sub>Every number, card and PR list on this page is generated from the GitHub API by a scheduled workflow · last sync 24 Dec 2026, 18:49 UTC</sub>
+<sub>Every number, card and PR list on this page is generated from the GitHub API by a scheduled workflow · last sync 25 Dec 2026, 00:19 UTC</sub>
 <!-- UPDATED:END -->
 </p>
